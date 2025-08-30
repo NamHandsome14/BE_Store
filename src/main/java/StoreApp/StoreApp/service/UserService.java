@@ -9,8 +9,6 @@ public interface UserService {
 
 	User saveUser(User user);
 
-//	User getUserById(String loginname);
-
 	User updateUser(User user);
 
 	void deleteUserById(String id);
