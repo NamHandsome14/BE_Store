@@ -10,6 +10,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import StoreApp.StoreApp.entity.Cart;
@@ -22,6 +25,7 @@ import StoreApp.StoreApp.service.OrderService;
 import StoreApp.StoreApp.service.Order_ItemService;
 import StoreApp.StoreApp.service.ProductService;
 import StoreApp.StoreApp.service.UserService;
+import StoreApp.StoreApp.service.NotificationService;
 
 @RestController
 public class OrderController {
@@ -39,6 +43,9 @@ public class OrderController {
 	
 	@Autowired
 	ProductService productService;
+
+	@Autowired
+	NotificationService notificationService;
 	
 	@Autowired
     private ModelMapper modelMapper;
@@ -63,7 +70,7 @@ public class OrderController {
 		newOrder.setAddress(address);
 		newOrder.setNote(null);
 		newOrder.setPhone(phoneNumber);
-		newOrder.setStatus("Pending");
+		newOrder.setStatus("PENDING");
 		newOrder.setTotal(total);
 		
 		newOrder = orderService.saveOrder(newOrder);
@@ -84,7 +91,38 @@ public class OrderController {
 			cartService.deleteById(y.getId());
 		}
 		newOrder = orderService.findById(newOrder.getId());
+		
+		try {
+			notificationService.createAdminNewOrderNotification(newOrder);
+		} catch (Exception e) {
+			System.err.println("Failed to create notification: " + e.getMessage());
+			e.printStackTrace();
+		}
+		
 		return new ResponseEntity<>(newOrder, HttpStatus.OK);
+	}
+
+	@GetMapping(path = "/api/admin/orders")
+	public ResponseEntity<List<Order>> getAdminOrders(@RequestParam(required = false) String status) {
+		List<Order> orders;
+		if (status != null && !status.isEmpty()) {
+			orders = orderService.findAllByStatus(status);
+		} else {
+			orders = orderService.findAll();
+		}
+		return new ResponseEntity<>(orders, HttpStatus.OK);
+	}
+
+	@PutMapping(path = "/api/admin/orders/{orderId}/confirm")
+	public ResponseEntity<?> confirmOrder(@PathVariable("orderId") int orderId) {
+		Order order = orderService.findById(orderId);
+		if (order == null) {
+			return new ResponseEntity<>("Order not found", HttpStatus.NOT_FOUND);
+		}
+		order.setStatus("CONFIRMED");
+		orderService.saveOrder(order);
+		notificationService.createUserConfirmedOrderNotification(order);
+		return new ResponseEntity<>(order, HttpStatus.OK);
 	}
 	
 	@GetMapping(path = "/order")

@@ -27,4 +27,6 @@ public interface OrderRepository extends JpaRepository<Order,Integer>{
 	
 	@Query(value="select * from `order` o where o.payment_method = ?1",nativeQuery = true)
 	List<Order> findAllByPayment_Method(String payment_Method);
+
+	List<Order> findAllByStatus(String status);
 }

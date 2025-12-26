@@ -33,7 +33,7 @@ public class User {
 //	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private String id;
 	
-	@Column(name = "login_Type", columnDefinition = "nvarchar(1111)")
+	@Column(name = "login_type", columnDefinition = "nvarchar(1111)")
 	private String login_Type;
 	
 	@Column(name = "role", columnDefinition = "nvarchar(1111)")
@@ -42,7 +42,7 @@ public class User {
 	@Column(name = "password",columnDefinition = "nvarchar(1111)")
 	private String password;
 	
-	@Column(name = "user_Name", columnDefinition = "nvarchar(1111)")
+	@Column(name = "user_name", columnDefinition = "nvarchar(1111)")
 	private String user_Name;
 
 	@Column(name = "avatar", columnDefinition = "nvarchar(1111)")
@@ -51,7 +51,7 @@ public class User {
 	@Column(name = "email", columnDefinition = "nvarchar(1111)")
 	private String email;
 	
-	@Column(name = "phone_Number", columnDefinition = "nvarchar(1111)")
+	@Column(name = "phone_number", columnDefinition = "nvarchar(1111)")
 	private String phone_Number;
 	
 	@Column(name = "address", columnDefinition = "nvarchar(1111)")

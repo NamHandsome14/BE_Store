@@ -24,4 +24,6 @@ public interface OrderService {
 	List<Order> findAllByPayment_Method(String payment_Method, String user_id);
 
 	List<Order> findAllByPayment_Method(String payment_Method);
+
+	List<Order> findAllByStatus(String status);
 }

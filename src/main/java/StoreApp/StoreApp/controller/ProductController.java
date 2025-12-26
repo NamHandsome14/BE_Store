@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -20,6 +21,15 @@ public class ProductController {
 	ProductService productService;
 	@Autowired
 	CartService cartService;
+	
+	@GetMapping(path = "/api/products/{productId}")
+	public ResponseEntity<Product> getProductById(@PathVariable Integer productId) {
+		Product product = productService.findById(productId);
+		if (product == null) {
+			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+		}
+		return new ResponseEntity<>(product, HttpStatus.OK);
+	}
 	
 	@GetMapping(path = "/newproduct")
 	public ResponseEntity<List<Product>> newProduct(){

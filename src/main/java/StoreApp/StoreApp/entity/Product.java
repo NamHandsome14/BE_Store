@@ -62,6 +62,12 @@ public class Product {
 	@Column(name = "quantity")
 	private int quantity;
 
+	@Column(name = "rating_avg")
+	private Double ratingAvg;
+
+	@Column(name = "rating_count")
+	private Integer ratingCount;
+
 	@ManyToOne
 	@JoinColumn(name = "category_id")
 	@EqualsAndHashCode.Exclude

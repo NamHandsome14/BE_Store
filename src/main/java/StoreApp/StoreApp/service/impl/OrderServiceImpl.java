@@ -49,4 +49,9 @@ public class OrderServiceImpl implements OrderService{
 	public List<Order> findAllByPayment_Method(String payment_Method) {
 		return orderRepository.findAllByPayment_Method(payment_Method);
 	}
+
+	@Override
+	public List<Order> findAllByStatus(String status) {
+		return orderRepository.findAllByStatus(status);
+	}
 }
